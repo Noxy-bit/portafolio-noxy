@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- METADATOS PARA COMPARTIR EN REDES (SOCIAL PREVIEW) -->
+  <meta name="title" content="Oscar A. Nava | Software & ML Engineer">
+  <meta name="description" content="Portafolio profesional de Oscar Alejandro Nava. Estudiante de Ing. Informática en la UAGRM. Especializado en desarrollo web, innovación y Machine Learning.">
+  
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tu-futuro-dominio.com/">
+  <meta property="og:title" content="Oscar A. Nava | Software & ML Engineer">
+  <meta property="og:description" content="Portafolio profesional de Oscar Alejandro Nava. Especializado en innovación y Machine Learning.">
+  <meta property="og:image" content="perfil.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Oscar A. Nava | Software & ML Engineer">
+  <meta property="twitter:description" content="Portafolio profesional de Oscar Alejandro Nava. Especializado en innovación y Machine Learning.">
+  <meta property="twitter:image" content="perfil.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noxy — Oscar Alejandro Nava Orihuela | ML Engineer & Arquitecto de Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg: #030308;
+  --bg2: #07070f;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.07);
+  --cyan: #00f5ff;
+  --orange: #ff4d00;
+  --muted: #6b7280;
+  --text: #e8eaf0;
+  --ease: cubic-bezier(0.16,1,0.3,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+/* ── CURSOR ── */
+#cursor{position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference}
+#cursor-dot{width:8px;height:8px;background:#fff;border-radius:50%;position:absolute;transform:translate(-50%,-50%);transition:transform 0.1s}
+#cursor-ring{width:36px;height:36px;border:1px solid rgba(255,255,255,0.5);border-radius:50%;position:absolute;transform:translate(-50%,-50%);transition:all 0.15s var(--ease)}
+body:has(a:hover) #cursor-ring,body:has(button:hover) #cursor-ring{transform:translate(-50%,-50%) scale(1.8);border-color:var(--cyan);opacity:0.7}
+
+/* ── LOADING SCREEN ── */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s var(--ease),visibility 0.8s}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);letter-spacing:0.2em;color:var(--cyan);animation:pulse 1.5s ease-in-out infinite}
+.loader-bar{width:200px;height:1px;background:rgba(255,255,255,0.1);margin-top:20px;overflow:hidden}
+.loader-fill{height:100%;background:var(--cyan);animation:load 2s var(--ease) forwards}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes load{from{width:0}to{width:100%}}
+
+/* ── BASE ── */
+html{cursor:none}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.7}
+a{text-decoration:none;color:inherit}
+canvas{display:block}
+
+/* ── CANVAS BG ── */
+#bg-canvas{position:fixed;inset:0;z-index:0;opacity:0.6}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 6vw;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s var(--ease)}
+nav.scrolled{background:rgba(3,3,8,0.85);backdrop-filter:blur(20px);padding:16px 6vw;border-bottom:1px solid var(--glass-border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.15em;color:var(--cyan)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--cyan);transition:width 0.3s var(--ease)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--bg);background:var(--cyan);padding:10px 22px;border-radius:6px;transition:all 0.3s var(--ease)}
+.nav-cta:hover{background:transparent;color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1;padding:120px 6vw}
+.section-label{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--cyan);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-bottom:60px}
+.section-title em{color:var(--cyan);font-style:normal}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:100px}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr auto;gap:80px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,245,255,0.07);border:1px solid rgba(0,245,255,0.2);border-radius:100px;padding:6px 16px;margin-bottom:28px}
+.hero-badge span{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--cyan);letter-spacing:0.15em;text-transform:uppercase}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+h1.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,8.5rem);letter-spacing:0.04em;line-height:0.9;margin-bottom:20px;color:#fff}
+h1.hero-name .cyan{color:var(--cyan);-webkit-text-stroke:0;text-shadow:0 0 40px rgba(0,245,255,0.4)}
+.typewriter-wrap{font-family:'Syne',sans-serif;font-size:clamp(1rem,2.5vw,1.6rem);font-weight:600;color:var(--orange);height:2.2rem;margin-bottom:28px;overflow:hidden}
+.hero-desc{max-width:520px;color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:14px 28px;border-radius:8px;transition:all 0.3s var(--ease);position:relative;overflow:hidden;cursor:none}
+.btn-primary{background:var(--cyan);color:#000}
+.btn-primary:hover{box-shadow:0 0 30px rgba(0,245,255,0.4);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--glass-border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,245,255,0.05)}
+.hero-stats{display:flex;gap:40px;margin-top:50px;padding-top:50px;border-top:1px solid var(--glass-border)}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--cyan);display:block;line-height:1}
+.stat-label{font-size:0.78rem;color:var(--muted);letter-spacing:0.05em;margin-top:4px}
+
+/* ── ID CARD (CREDENCIAL 3D) ── */
+.id-card-container {
+  position: relative;
+  width: 290px;
+  height: 420px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: swing 6s ease-in-out infinite alternate;
+  z-index: 10;
+}
+
+@keyframes swing {
+  0% { transform: rotate(3deg); }
+  100% { transform: rotate(-3deg); }
+}
+
+.lanyard {
+  width: 14px;
+  height: 150px;
+  background: linear-gradient(to right, #0a0a0a, #222, #0a0a0a);
+  position: absolute;
+  top: -150px;
+  z-index: 0;
+  border-left: 1px solid rgba(255,255,255,0.05);
+  border-right: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 5px 0 15px rgba(0,0,0,0.8);
+}
+
+.card-clip {
+  width: 35px;
+  height: 18px;
+  background: linear-gradient(to bottom, #ccc, #777);
+  border-radius: 4px;
+  position: relative;
+  z-index: 2;
+  margin-top: 5px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+  border-bottom: 2px solid #555;
+}
+
+.id-card-body {
+  width: 100%;
+  background: rgba(8, 8, 12, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 245, 255, 0.05);
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.id-card-body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 5px;
+  background: var(--cyan);
+  box-shadow: 0 0 15px var(--cyan);
+}
+
+.id-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.id-photo {
+  width: 100%;
+  height: 240px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0,245,255,0.2);
+  margin-bottom: 20px;
+  background: #000;
+  position: relative;
+}
+
+.id-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.05) grayscale(0.1); 
+}
+
+.id-info { width: 100%; text-align: center; }
+.id-info h4 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.05em; color: #fff; line-height: 1; margin-bottom: 4px; }
+.id-role { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--cyan); margin-bottom: 15px; letter-spacing: 0.1em; }
+.id-barcode { font-size: 2.2rem; color: rgba(255,255,255,0.3); display: flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1; }
+.id-barcode span { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.25em; color: var(--muted); }
+
+@media(max-width:900px){
+  .id-card-container { margin: 60px auto 0; transform: scale(0.9); }
+  .lanyard { height: 80px; top: -80px; }
+}
+
+/* ── GLASS CARD ── */
+.glass-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:36px;transition:border-color 0.3s,transform 0.4s var(--ease),box-shadow 0.4s}
+.glass-card:hover{border-color:rgba(0,245,255,0.2);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.about-text{font-size:1.05rem;color:var(--muted);line-height:1.9}
+.about-text strong{color:var(--text);font-weight:500}
+.chess-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,77,0,0.08);border:1px solid rgba(255,77,0,0.2);border-radius:6px;padding:8px 14px;margin-top:20px;font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--orange)}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.service-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:32px;transition:all 0.4s var(--ease);position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,245,255,0.05) 0%,transparent 60%);opacity:0;transition:opacity 0.3s}
+.service-card:hover{border-color:rgba(0,245,255,0.25);transform:translateY(-4px)}
+.service-card:hover::before{opacity:1}
+.service-icon{width:48px;height:48px;background:rgba(0,245,255,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:1.3rem;color:var(--cyan)}
+.service-card h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:10px;color:#fff}
+.service-card p{font-size:0.9rem;color:var(--muted);line-height:1.7}
+
+/* ── PROJECTS ── */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.project-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:0;overflow:hidden;transform-style:preserve-3d;transition:border-color 0.3s;cursor:none}
+.project-card:hover{border-color:rgba(0,245,255,0.3)}
+.project-header{padding:28px 28px 0;display:flex;justify-content:space-between;align-items:flex-start}
+.project-icon{width:44px;height:44px;background:rgba(0,245,255,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:1.1rem}
+.project-links{display:flex;gap:12px}
+.project-links a{color:var(--muted);font-size:0.9rem;transition:color 0.2s;cursor:none}
+.project-links a:hover{color:var(--cyan)}
+.project-body{padding:20px 28px 28px}
+.project-card h3{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:700;color:#fff;margin-bottom:10px}
+.project-card p{font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:18px}
+.project-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--orange);background:rgba(255,77,0,0.08);border:1px solid rgba(255,77,0,0.18);padding:4px 10px;border-radius:4px;letter-spacing:0.05em}
+.tag.blue{color:var(--cyan);background:rgba(0,245,255,0.06);border-color:rgba(0,245,255,0.15)}
+.project-featured{grid-column:span 2}
+@media(max-width:768px){.project-featured{grid-column:span 1}}
+
+/* ── STACK ── */
+.stack-cloud{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:900px;margin:0 auto}
+.stack-pill{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:600;padding:12px 20px;border:1px solid var(--glass-border);border-radius:100px;color:var(--text);background:var(--glass);transition:all 0.3s var(--ease);cursor:default}
+.stack-pill:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,245,255,0.06);transform:scale(1.05)}
+.stack-pill i{margin-right:7px;color:var(--cyan)}
+
+/* ── EVENTS ── */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.event-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:28px;position:relative;overflow:hidden;transition:all 0.4s var(--ease)}
+.event-card::after{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--cyan)}
+.event-card:hover{border-color:rgba(0,245,255,0.2);transform:translateX(4px)}
+.event-card.orange::after{background:var(--orange)}
+.event-card h4{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:8px}
+.event-card p{font-size:0.85rem;color:var(--muted);line-height:1.6}
+.event-year{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--cyan);letter-spacing:0.1em;margin-bottom:10px}
+
+/* ── CERTIFICATIONS ── */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.cert-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;transition:all 0.3s var(--ease)}
+.cert-card:hover{border-color:rgba(0,245,255,0.25);transform:translateY(-3px)}
+.cert-icon{width:56px;height:56px;background:rgba(0,245,255,0.08);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--cyan)}
+.cert-card h4{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:#fff;line-height:1.4}
+.cert-card p{font-size:0.78rem;color:var(--muted)}
+.cert-badge{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--orange);background:rgba(255,77,0,0.08);border:1px solid rgba(255,77,0,0.2);padding:3px 10px;border-radius:100px}
+
+/* ── CONTACT ── */
+.contact-inner{max-width:800px;margin:0 auto;text-align:center}
+.contact-desc{font-size:1.05rem;color:var(--muted);max-width:550px;margin:0 auto 48px}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.social-btn{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:all 0.3s var(--ease);color:var(--muted);cursor:none}
+.social-btn i{font-size:1.4rem;transition:color 0.3s}
+.social-btn span{font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.05em;transition:color 0.3s}
+.social-btn:hover{border-color:rgba(0,245,255,0.3);background:rgba(0,245,255,0.05);transform:translateY(-3px)}
+.social-btn:hover i,.social-btn:hover span{color:var(--cyan)}
+.social-btn.whatsapp:hover{border-color:rgba(37,211,102,0.4);background:rgba(37,211,102,0.05)}
+.social-btn.whatsapp:hover i,.social-btn.whatsapp:hover span{color:#25d366}
+.social-btn.instagram:hover{border-color:rgba(225,48,108,0.4);background:rgba(225,48,108,0.05)}
+.social-btn.instagram:hover i,.social-btn.instagram:hover span{color:#e1306c}
+.social-btn.orange:hover{border-color:rgba(255,77,0,0.4);background:rgba(255,77,0,0.05)}
+.social-btn.orange:hover i,.social-btn.orange:hover span{color:var(--orange)}
+.divider-line{width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--glass-border),transparent);margin:32px auto}
+.contact-email{font-family:'Space Mono',monospace;font-size:1rem;color:var(--cyan);transition:opacity 0.3s}
+.contact-email:hover{opacity:0.7}
+
+/* ── FOOTER ── */
+footer{position:relative;z-index:1;padding:40px 6vw;border-top:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+.footer-copy{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--muted)}
+.footer-copy span{color:var(--cyan)}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease)}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease)}
+.reveal-right.visible{opacity:1;transform:none}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(0,245,255,0.2);border-radius:2px}
+
+/* ── NAV DOTS ── */
+#nav-dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:10px}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--glass-border);border:1px solid var(--glass-border);cursor:none;transition:all 0.3s;display:block}
+.nav-dot.active{background:var(--cyan);border-color:var(--cyan);height:24px;border-radius:3px}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .avatar-wrap{margin: 0 auto; transform: scale(0.8);}
+  .about-grid{grid-template-columns:1fr}
+  nav ul{display:none}
+  footer{flex-direction:column;gap:12px;text-align:center}
+}
+/* ── WHATSAPP FLOATING BUTTON ── */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 40px;
+  right: 40px;
+  background-color: #25d366;
+  color: #FFF;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 32px;
+  box-shadow: 0px 0px 15px rgba(37, 211, 102, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  animation: pulse-wa 2s infinite;
+}
+
+.whatsapp-float:hover {
+  background-color: #128c7e;
+  transform: scale(1.1);
+  box-shadow: 0px 0px 25px rgba(37, 211, 102, 0.8);
+  color: #fff;
+}
+
+@keyframes pulse-wa {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+@media (max-width: 900px) {
+  .whatsapp-float {
+    width: 55px; height: 55px; bottom: 20px; right: 20px; font-size: 28px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor">
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+</div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-text">NOXY</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- BG CANVAS -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV DOTS -->
+<div id="nav-dots">
+  <a href="#hero" class="nav-dot active" data-section="hero"></a>
+  <a href="#about" class="nav-dot" data-section="about"></a>
+  <a href="#servicios" class="nav-dot" data-section="servicios"></a>
+  <a href="#proyectos" class="nav-dot" data-section="proyectos"></a>
+  <a href="#stack" class="nav-dot" data-section="stack"></a>
+  <a href="#eventos" class="nav-dot" data-section="eventos"></a>
+  <a href="#contacto" class="nav-dot" data-section="contacto"></a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">NOXY</div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#eventos">Logros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Contratame</a>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span>Open to Work - Software Engineer</span></div>
+      <h1 class="hero-name">OSCAR<br><span class="cyan">NOXY</span></h1>
+      <div class="typewriter-wrap"><span id="typewriter"></span></div>
+      <p class="hero-desc">
+        Machine Learning Engineer y Arquitecto de Software en formación. 1er semestre — FICCT, UAGRM, Santa Cruz, Bolivia. Construyo soluciones que unen la lógica matemática con la inteligencia artificial.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-primary"><i class="fas fa-download"></i> Descargar CV</a>
+        <a href="#proyectos" class="btn btn-ghost">Ver proyectos <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">4+</span>
+          <div class="stat-label">Proyectos activos</div>
+        </div>
+        <div>
+          <span class="stat-num">2026</span>
+          <div class="stat-label">Año en curso</div>
+        </div>
+        <div>
+          <span class="stat-num">∞</span>
+          <div class="stat-label">Criterio técnico</div>
+        </div>
+      </div>
+    </div>
+    <div class="id-card-container">
+      <div class="lanyard"></div>
+      <div class="card-clip"></div>
+      <div class="id-card-body tilt-card">
+        <div class="id-header">
+          <span>UAGRM // FICCT</span>
+          <i class="fas fa-microchip" style="color: var(--cyan);"></i>
+        </div>
+        <div class="id-photo">
+          <!-- Aquí está tu foto -->
+          <img src="perfil.png" alt="Noxy - Oscar Alejandro">
+        </div>
+        <div class="id-info">
+          <h4>OSCAR A. NAVA</h4>
+          <p class="id-role">ML ENGINEER // DEV</p>
+          <div class="id-barcode">
+            <i class="fas fa-barcode"></i>
+            <span>ID: NOXY-2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ SOBRE MÍ ══════════════════ -->
+<section id="about">
+  <div class="section-label">01 — Sobre mí</div>
+  <h2 class="section-title reveal">Excelente <em>criterio</em>,<br>código que escala.</h2>
+  <div class="about-grid">
+    <div class="glass-card reveal-left">
+      <p class="about-text">
+        Soy <strong>Oscar Alejandro Nava Orihuela</strong>, conocido como <strong>Noxy</strong>. Estudio Ingeniería Informática en la UAGRM y me especializo en la intersección entre <strong>Inteligencia Artificial, visión computacional y arquitecturas de software escalables</strong>.<br><br>
+        Mi enfoque combina el rigor de la matemática discreta y la lógica estructural con la precisión de la ingeniería de sistemas. No construyo proyectos, construyo soluciones que perduran.
+      </p>
+    </div>
+    <div class="glass-card reveal-right">
+      <p class="about-text">
+        Fundo mi trabajo en tres pilares: <strong>criterio técnico</strong> para diseñar arquitecturas limpias, <strong>visión estratégica</strong> para construir en función de escala, y <strong>ejecución precisa</strong> para entregar resultados reales.<br><br>
+        Actualmente construyo con Python, Rust, JavaScript y frameworks de ML aplicados a problemas de impacto real, desde gestión inteligente de residuos hasta asistentes de IA personales.
+      </p>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+        <span class="tag blue"><i class="fas fa-graduation-cap"></i> UAGRM · FICCT</span>
+        <span class="tag blue">1er Semestre 2026</span>
+        <span class="tag"><i class="fas fa-map-marker-alt"></i> Santa Cruz, Bolivia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ SERVICIOS ══════════════════ -->
+<section id="servicios">
+  <div class="section-label">02 — Servicios</div>
+  <h2 class="section-title reveal">Lo que puedo<br>construir para <em>ti</em>.</h2>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-code"></i></div>
+      <h3>Desarrollo Web Profesional</h3>
+      <p>Páginas web y aplicaciones escalables a nivel ingeniería. HTML, CSS, JS vanilla o con frameworks. Diseño UI/UX de alto criterio, rendimiento optimizado y código limpio listo para producción.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-brain"></i></div>
+      <h3>Soluciones de IA Aplicada</h3>
+      <p>Integración de modelos de ML y visión computacional (YOLOv8) en productos reales. Agentes de IA, prompt engineering avanzado y pipelines de datos con Python y Google Colab.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-server"></i></div>
+      <h3>Arquitectura de Sistemas</h3>
+      <p>Diseño de arquitecturas backend escalables con Firebase, Oracle Apex y APIs RESTful. Sistemas pensados para crecer, con criterio técnico y documentación de nivel ingeniería.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-robot"></i></div>
+      <h3>Automatización & Agentes IA</h3>
+      <p>Construcción de agentes autónomos y flujos de automatización inteligente. Desde bots conversacionales hasta pipelines de procesamiento con LLMs y herramientas de context engineering.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ PROYECTOS ══════════════════ -->
+<section id="proyectos">
+  <div class="section-label">03 — Proyectos</div>
+  <h2 class="section-title reveal">Ingeniería en <em>acción</em>.</h2>
+  <div class="projects-grid">
+
+    <!-- ECOUAGRM - DESTACADO -->
+    <div class="project-card project-featured glass-card reveal tilt-card">
+      <div class="project-header">
+        <div class="project-icon"><i class="fas fa-leaf"></i></div>
+        <div class="project-links">
+          <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" title="Demo"><i class="fas fa-external-link-alt"></i></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>EcoUAGRM</h3>
+        <p>Plataforma inteligente de gestión de residuos que integra visión computacional con <strong style="color:var(--cyan)">YOLOv8</strong> para clasificar basura en tiempo real mediante cámara. Incluye mapas de calor georreferenciados con GPS, panel de analítica y gestión de datos escalable con Firebase.</p>
+        <div class="project-tags">
+          <span class="tag blue">YOLOv8</span>
+          <span class="tag blue">Computer Vision</span>
+          <span class="tag blue">Firebase</span>
+          <span class="tag">Python</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">GPS API</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MI_DIA / HABIT TRACKER -->
+    <div class="project-card glass-card reveal tilt-card">
+      <div class="project-header">
+        <div class="project-icon"><i class="fas fa-gamepad"></i></div>
+        <div class="project-links">
+          <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" title="Live"><i class="fas fa-external-link-alt"></i></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Mi Día — Habit Tracker</h3>
+        <p>App gamificada de hábitos diarios con sistema XP, rachas tipo Duolingo, desbloqueo de chatbot IA (Noxy) via API de Claude. Single-file deploy en Hostinger. 100% vanilla JS.</p>
+        <div class="project-tags">
+          <span class="tag blue">Claude API</span>
+          <span class="tag blue">Gamification</span>
+          <span class="tag">Vanilla JS</span>
+          <span class="tag">Hostinger</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOLINFO -->
+    <div class="project-card glass-card reveal tilt-card">
+      <div class="project-header">
+        <div class="project-icon"><i class="fas fa-rocket"></i></div>
+        <div class="project-links">
+          <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Startup Bolinfo</h3>
+        <p>Plataforma web y propuesta tecnológica disruptiva presentada en feria de facultad. RAG Chatbot integrado, arquitectura limpia y diseño UI con criterio estratégico.</p>
+        <div class="project-tags">
+          <span class="tag blue">RAG</span>
+          <span class="tag blue">Chatbot IA</span>
+          <span class="tag">Front-End</span>
+          <span class="tag">UI/UX</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESLA COIL -->
+    <div class="project-card glass-card reveal tilt-card">
+      <div class="project-header">
+        <div class="project-icon"><i class="fas fa-bolt"></i></div>
+        <div class="project-links">
+          <a href="#" title="Demo"><i class="fas fa-external-link-alt"></i></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>Bobina de Tesla</h3>
+        <p>Proyecto de hardware y física aplicada: construcción, modelado matemático y defensa de feria de ciencias. Aplicación práctica de electromagnetismo y electrónica analógica.</p>
+        <div class="project-tags">
+          <span class="tag">Hardware</span>
+          <span class="tag">Electrónica</span>
+          <span class="tag">Física 100</span>
+          <span class="tag orange">UAGRM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEPENDENCIA TECNOLÓGICA -->
+    <div class="project-card glass-card reveal tilt-card">
+      <div class="project-header">
+        <div class="project-icon"><i class="fas fa-chart-bar"></i></div>
+        <div class="project-links"></div>
+      </div>
+      <div class="project-body">
+        <h3>Dependencia Tecnológica</h3>
+        <p>Investigación analítica basada en datos empíricos sobre hábitos digitales en estudiantes universitarios. Metodología científica, análisis estadístico y redacción académica.</p>
+        <div class="project-tags">
+          <span class="tag blue">Data Analysis</span>
+          <span class="tag">Investigación</span>
+          <span class="tag">Metodología</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOXY STUDY (TIKTOK BRAND) -->
+    <div class="project-card glass-card reveal tilt-card">
+      <div class="project-header">
+        <div class="project-icon"><i class="fab fa-tiktok"></i></div>
+        <div class="project-links">
+          <a href="https://tiktok.com/@noxy_study" target="_blank" title="TikTok"><i class="fas fa-external-link-alt"></i></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3>@noxystudy — Marca Personal</h3>
+        <p>Canal de contenido TikTok sobre estoicismo, disciplina y tecnología. Pipeline: Claude (scripts) → Gemini (visuals) → ElevenLabs (voz) → CapCut. Identidad "Dark Space / Astronauta Filosófico".</p>
+        <div class="project-tags">
+          <span class="tag blue">AI Pipeline</span>
+          <span class="tag blue">Content Creation</span>
+          <span class="tag">Prompt Engineering</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ STACK ══════════════════ -->
+<section id="stack">
+  <div class="section-label">04 — Arsenal técnico</div>
+  <h2 class="section-title reveal" style="text-align:center">El <em>stack</em> que domino.</h2>
+  <div class="stack-cloud reveal">
+    <span class="stack-pill"><i class="fab fa-python" style="color:var(--cyan)"></i> Python</span>
+    <span class="stack-pill"><i class="fas fa-code" style="color:var(--orange)"></i> Rust</span>
+    <span class="stack-pill"><i class="fab fa-js" style="color:var(--cyan)"></i> JavaScript</span>
+    <span class="stack-pill"><i class="fab fa-html5" style="color:var(--orange)"></i> HTML / CSS</span>
+    <span class="stack-pill"><i class="fas fa-eye" style="color:var(--cyan)"></i> YOLOv8 · CV</span>
+    <span class="stack-pill"><i class="fas fa-robot" style="color:var(--cyan)"></i> Agentes IA</span>
+    <span class="stack-pill"><i class="fas fa-magic" style="color:var(--orange)"></i> Prompt Engineering</span>
+    <span class="stack-pill"><i class="fab fa-google" style="color:var(--cyan)"></i> Google Colab</span>
+    <span class="stack-pill"><i class="fas fa-fire" style="color:var(--orange)"></i> Firebase</span>
+    <span class="stack-pill"><i class="fas fa-database" style="color:var(--cyan)"></i> Oracle Apex</span>
+    <span class="stack-pill"><i class="fas fa-project-diagram" style="color:var(--cyan)"></i> Estructuras Discretas</span>
+    <span class="stack-pill"><i class="fas fa-flask" style="color:var(--orange)"></i> Claude API</span>
+    <span class="stack-pill"><i class="fab fa-git-alt" style="color:var(--orange)"></i> Git · GitHub</span>
+    <span class="stack-pill"><i class="fas fa-cube" style="color:var(--cyan)"></i> VS Code · Colab</span>
+  </div>
+</section>
+
+<!-- ══════════════════ EVENTOS & LOGROS ══════════════════ -->
+<section id="eventos">
+  <div class="section-label">05 — Logros y eventos</div>
+  <h2 class="section-title reveal">Racha de <em>victorias</em>.</h2>
+  <div class="events-grid">
+    <div class="event-card reveal">
+      <div class="event-year">2026</div>
+      <h4>Feria Ciencias — EcoUAGRM</h4>
+      <p>Proyecto de visión computacional + Firebase presentado en feria FICCT. Clasificación automática de residuos con YOLOv8.</p>
+    </div>
+    <div class="event-card orange reveal">
+      <div class="event-year">2026</div>
+      <h4>Feria Física — Bobina de Tesla</h4>
+      <p>Construcción y defensa de bobina Tesla con modelado matemático. Presentación ante tribunal de ingeniería.</p>
+    </div>
+    <div class="event-card reveal">
+      <div class="event-year">2026</div>
+      <h4>Aspire Leaders Program</h4>
+      <p>Seleccionado en programa internacional de liderazgo tecnológico y desarrollo de habilidades estratégicas.</p>
+    </div>
+    <div class="event-card orange reveal">
+      <div class="event-year">2025–2026</div>
+      <h4>Chess.com — Equipo Bolivia</h4>
+      <p>Representación de Bolivia en torneos internacionales de ajedrez online. Ex-miembro premium competitivo.</p>
+    </div>
+    <div class="event-card reveal">
+      <div class="event-year">2026</div>
+      <h4>Investigación Académica</h4>
+      <p>Proyecto de investigación sobre dependencia tecnológica publicado a nivel metodología científica en UAGRM.</p>
+    </div>
+    <div class="event-card orange reveal">
+      <div class="event-year">Próximo</div>
+      <h4>[ Tu próximo logro aquí ]</h4>
+      <p>Esta sección se actualiza con cada evento, hackathon, certificación o victoria nueva que sumes al portafolio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CERTIFICACIONES ══════════════════ -->
+<section id="certs" style="padding-top:0">
+  <div class="section-label">06 — Certificaciones</div>
+  <h2 class="section-title reveal">Credenciales <em>oficiales</em>.</h2>
+  <div class="certs-grid">
+    
+    <!-- Certificado 1: 2do Lugar Jornada Web -->
+    <a href="cert_jornada.jpg" target="_blank" style="text-decoration: none;">
+      <div class="cert-card reveal">
+        <div class="cert-icon"><i class="fas fa-trophy" style="color: #ffd700; text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);"></i></div>
+        <h4>2do Lugar: Jornada Informática Web</h4>
+        <p>Dir. de Carrera Ing. Informática - UAGRM</p>
+        <span class="cert-badge">Abril 2026</span>
+      </div>
+    </a>
+
+    <!-- Certificado 2: UDI NextGEN -->
+    <a href="cert_udi.jpg" target="_blank" style="text-decoration: none;">
+      <div class="cert-card reveal">
+        <div class="cert-icon"><i class="fas fa-lightbulb"></i></div>
+        <h4>UDI NextGEN 2026</h4>
+        <p>Ciencia e Innovación Tecnológica - UDI</p>
+        <span class="cert-badge">Mayo 2026</span>
+      </div>
+    </a>
+
+    <!-- Certificado 3: Zero to Hero -->
+    <a href="cert_zero.jpg" target="_blank" style="text-decoration: none;">
+      <div class="cert-card reveal">
+        <div class="cert-icon"><i class="fas fa-laptop-code"></i></div>
+        <h4>Taller "Zero to Hero"</h4>
+        <p>Diseño Web - FICCT & Junior Dev Community</p>
+        <span class="cert-badge">Mayo 2026</span>
+      </div>
+    </a>
+
+    <!-- Tarjeta para futuros logros -->
+    <div class="cert-card reveal" style="border-style:dashed;opacity:0.6; cursor: default;">
+      <div class="cert-icon"><i class="fas fa-plus"></i></div>
+      <h4>Próximo Logro</h4>
+      <p>Buscando el siguiente reto...</p>
+      <span class="cert-badge">En progreso</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ CONTACTO ══════════════════ -->
+<section id="contacto">
+  <div class="contact-inner" style="max-width: 1000px;">
+    <div class="section-label" style="text-align:center">07 — Contacto</div>
+    <h2 class="section-title reveal" style="text-align:center">¿Tienes un<br>proyecto en <em>mente</em>?</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; margin-top: 50px; text-align: left;">
+      
+      <!-- Columna 1: El Formulario -->
+      <div class="glass-card reveal-left" style="padding: 32px;">
+        <h3 style="font-family: 'Syne', sans-serif; font-size: 1.3rem; color: var(--cyan); margin-bottom: 24px;">Cuéntame sobre tu proyecto</h3>
+        
+        <!-- NOTA: Reemplazaremos este enlace de Formspree luego -->
+        <form action="https://formspree.io/f/xnjrolgk" method="POST" style="display: flex; flex-direction: column; gap: 16px;">
+          
+          <input type="text" name="nombre" placeholder="Tu Nombre o Empresa" required 
+                 style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 14px; border-radius: 8px; color: #fff; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.3s;">
+          
+          <input type="email" name="email" placeholder="Tu Correo Electrónico" required 
+                 style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 14px; border-radius: 8px; color: #fff; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.3s;">
+          
+          <textarea name="mensaje" placeholder="Detalles del proyecto, ideas o saludos..." required rows="5" 
+                    style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 14px; border-radius: 8px; color: #fff; font-family: 'DM Sans', sans-serif; outline: none; resize: vertical; transition: border-color 0.3s;"></textarea>
+          
+          <button type="submit" class="btn btn-primary" style="border: none; cursor: pointer; justify-content: center; margin-top: 10px;">
+            Enviar Mensaje <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Columna 2: Tus Redes -->
+      <div class="reveal-right" style="display: flex; flex-direction: column; justify-content: center;">
+        <p class="contact-desc" style="margin: 0 0 30px 0; text-align: left;">
+          ¿Prefieres comunicación directa? Búscame en mis redes o envíame un mensaje para colaborar en soluciones técnicas escalables.
+        </p>
+        <div class="social-grid" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));">
+          <a href="https://github.com/Noxy-bit" class="social-btn" target="_blank"><i class="fab fa-github"></i><span>GitHub</span></a>
+          <a href="https://www.linkedin.com/in/alejandro-nava-0138183b9/" class="social-btn" target="_blank"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>
+          <a href="https://wa.me/59167678282" class="social-btn whatsapp" target="_blank"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+          <a href="mailto:alejandro2000nava@gmail.com" class="social-btn orange" target="_blank"><i class="fas fa-envelope"></i><span>Correo</span></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 <span>Noxy</span> — Oscar Alejandro Nava Orihuela</div>
+  <div class="footer-copy">Diseñado y construido con <span>criterio técnico</span> · Santa Cruz, Bolivia</div>
+</footer>
+
+<!-- ══════════════════ JAVASCRIPT ══════════════════ -->
+<script>
+// ── LOADER ──
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hide');
+  },2200);
+});
+
+// ── CUSTOM CURSOR ──
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+// ── CANVAS NEURAL NET ──
+const canvas=document.getElementById('bg-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,pts=[];
+const MOUSE={x:0,y:0};
+document.addEventListener('mousemove',e=>{MOUSE.x=e.clientX;MOUSE.y=e.clientY});
+
+function resize(){
+  W=canvas.width=window.innerWidth;
+  H=canvas.height=window.innerHeight;
+}
+window.addEventListener('resize',resize);
+resize();
+
+class Pt{
+  constructor(){
+    this.x=Math.random()*W; this.y=Math.random()*H;
+    this.vx=(Math.random()-.5)*.8; this.vy=(Math.random()-.5)*.8;
+    this.r=Math.random()*1.5+0.5;
+  }
+  update(){
+    // mouse repulsion
+    const dx=this.x-MOUSE.x, dy=this.y-MOUSE.y;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<120){
+      const force=(120-dist)/120*0.8;
+      this.vx+=dx/dist*force; this.vy+=dy/dist*force;
+    }
+    this.vx*=0.98; this.vy*=0.98;
+    this.x+=this.vx; this.y+=this.vy;
+    if(this.x<0)this.x=W; if(this.x>W)this.x=0;
+    if(this.y<0)this.y=H; if(this.y>H)this.y=0;
+  }
+}
+
+for(let i=0;i<100;i++) pts.push(new Pt());
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // draw connections
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<140){
+        const a=(1-d/140)*0.35;
+        ctx.strokeStyle=`rgba(0,245,255,${a})`;
+        ctx.lineWidth=0.5;
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x,pts[i].y);
+        ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  // draw dots
+  pts.forEach(p=>{
+    p.update();
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(0,245,255,0.7)';
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+// ── TYPEWRITER ──
+const roles=['Machine Learning Engineer','Desarrollador Web Profesional','Arquitecto de Soluciones','Estratega Tecnológico','Creador de Agentes IA'];
+let ri=0,ci=0,del=false;
+const tw=document.getElementById('typewriter');
+function type(){
+  const cur=roles[ri];
+  tw.textContent=cur.substring(0,ci+(del?-1:1))+'|';
+  ci+=del?-1:1;
+  if(!del&&ci===cur.length){setTimeout(()=>del=true,2200)}
+  else if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+  setTimeout(type,del?50:110);
+}
+type();
+
+// ── NAV SCROLL ──
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+  updateDots();
+});
+
+// ── NAV DOTS ──
+const sections=['hero','about','servicios','proyectos','stack','eventos','contacto'];
+function updateDots(){
+  const scrollY=window.scrollY+window.innerHeight*0.5;
+  let active='hero';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.offsetTop<=scrollY) active=id;
+  });
+  document.querySelectorAll('.nav-dot').forEach(d=>{
+    d.classList.toggle('active',d.dataset.section===active);
+  });
+}
+
+// ── SCROLL REVEAL ──
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>{
+  observer.observe(el);
+});
+
+// Staggered children
+document.querySelectorAll('.services-grid,.projects-grid,.events-grid,.certs-grid,.social-grid,.stack-cloud').forEach(grid=>{
+  [...grid.children].forEach((child,i)=>{
+    child.style.transitionDelay=`${i*0.06}s`;
+  });
+});
+
+// ── 3D TILT ──
+document.querySelectorAll('.tilt-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const rx2=-12*((e.clientY-r.top)/r.height-.5);
+    const ry2=12*((e.clientX-r.left)/r.width-.5);
+    card.style.transform=`perspective(1000px) rotateX(${rx2}deg) rotateY(${ry2}deg) translateZ(8px)`;
+    card.style.transition='none';
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+    card.style.transition='transform 0.6s cubic-bezier(0.16,1,0.3,1)';
+  });
+});
+
+// ── MAGNETIC BTNS ──
+document.querySelectorAll('.btn,.nav-cta').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)*0.3;
+    const y=(e.clientY-r.top-r.height/2)*0.3;
+    btn.style.transform=`translate(${x}px,${y}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>{
+    btn.style.transform='';
+  });
+});
+</script>
+<!-- WHATSAPP FLOATING BUTTON -->
+  <a href="https://wa.me/59167678282?text=Hola%20Noxy,%20vengo%20de%20tu%20portafolio%20web%20y%20quiero%20hablar%20sobre%20un%20proyecto%20escalable!" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</body>
+</html>
